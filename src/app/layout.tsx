@@ -6,6 +6,7 @@ import { neueMontreal } from "./fonts";
 
 export const metadata: Metadata = {
   title: "Ziya Uddin",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   icons: {
     icon: "/images/fav.png",
     shortcut: "/images/fav.png",

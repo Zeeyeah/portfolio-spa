@@ -1,6 +1,14 @@
 /** @type {import('next').NextConfig} */
+const rawBasePath = process.env.NEXT_PUBLIC_BASE_PATH || process.env.NEXT_BASE_PATH || "";
+const basePath =
+  rawBasePath && rawBasePath !== "/"
+    ? `/${rawBasePath.replace(/^\/+|\/+$/g, "")}`
+    : "";
+
 const nextConfig = {
   reactStrictMode: false,
+  basePath,
+  assetPrefix: basePath || undefined,
   outputFileTracingRoot: new URL(".", import.meta.url).pathname,
   webpack(config) {
     // GLSL as string + glslify transforms (#pragma glslify, require(), etc.)

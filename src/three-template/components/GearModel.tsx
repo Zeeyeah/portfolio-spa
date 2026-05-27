@@ -17,7 +17,9 @@ type GearMeshProps = JSX.IntrinsicElements['mesh'] & {
 }
 
 export function GearModel(props: JSX.IntrinsicElements['group']) {
-  const { nodes, materials } = useGLTF('/models/gear.glb') as any
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
+  const modelPath = `${basePath}/models/gear.glb`
+  const { nodes, materials } = useGLTF(modelPath) as any
   const gears = useRef<THREE.Group>(null)
 
   useGSAP(() => {
@@ -179,4 +181,5 @@ export function GearModel(props: JSX.IntrinsicElements['group']) {
   )
 }
 
-useGLTF.preload('/models/gear.glb')
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
+useGLTF.preload(`${basePath}/models/gear.glb`)
