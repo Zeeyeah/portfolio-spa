@@ -4,7 +4,6 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useTexture } from '@react-three/drei'
 import React, { useRef } from 'react'
 import * as THREE from 'three'
-import profileImage from '../../public/images/profile.jpeg'
 
 const vertexShader = `
 varying vec2 vUv;
@@ -60,7 +59,8 @@ void main() {
 function HalftonePlane() {
   const materialRef = useRef<any>(null)
 
-  const texture = useTexture(profileImage.src)
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
+  const texture = useTexture(`${basePath}/images/profile.jpeg`)
 
   const mouse = useRef(new THREE.Vector2(0.5, 0.5))
 
