@@ -38,7 +38,7 @@ export function WaveMesh() {
       castShadow
       receiveShadow
     >
-      <planeGeometry args={[2.6, 2.6, 96, 96]} />
+      <planeGeometry args={[10, 10, 96, 96]} />
       <shaderMaterial
         ref={materialRef}
         vertexShader={vert}

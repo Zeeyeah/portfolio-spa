@@ -16,9 +16,9 @@ export function ImportedModel({ url, scale = 1 }: Props) {
   const scene = useMemo(() => gltf.scene.clone(true), [gltf.scene]);
 
   return (
-    <Center>
-      <primitive object={scene} scale={scale} />
-    </Center>
+     <Center position={[1,-0.5,0]}>
+       <primitive object={scene}  />
+     </Center>
   );
 }
 

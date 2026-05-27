@@ -47,7 +47,7 @@
     "src/app",
     "src/three-template",
     ".next/types/**/*.ts"
-  ],
+, "src/components/HeroSection.tsx"  ],
   "exclude": [
     "node_modules"
   ]
