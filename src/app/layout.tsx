@@ -5,8 +5,12 @@ import { LenisProvider } from "@/components/LenisProvider";
 import { neueMontreal } from "./fonts";
 
 export const metadata: Metadata = {
-  title: "Next.js R3F Template",
-  description: "Next.js + React Three Fiber + Drei + GLSL + Postprocessing + GSAP",
+  title: "Ziya Uddin",
+  icons: {
+    icon: "/images/fav.png",
+    shortcut: "/images/fav.png",
+    apple: "/images/fav.png",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
