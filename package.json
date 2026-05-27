@@ -17,6 +17,7 @@
 		"@react-three/drei": "^10.0.0",
 		"@react-three/fiber": "^9.0.0",
 		"@react-three/postprocessing": "^3.0.0",
+		"@vercel/analytics": "^2.0.1",
 		"cannon": "^0.6.2",
 		"glsl-easings": "^1.0.0",
 		"glslify": "^7.1.1",
