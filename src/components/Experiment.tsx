@@ -86,9 +86,13 @@ const Experiment = ({
   return (
     <div
       ref={containerRef}
-      className="flex h-screen w-[5s0vw] shrink-0 items-center justify-center"
+      className={`flex h-screen shrink-0 justify-center px-4 sm:px-6 ${
+        useHorizontalScroll
+          ? 'w-[85vw] sm:w-[70vw] md:w-[50vw] flex-col gap-4 md:flex-row md:items-center md:gap-0'
+          : 'w-full flex-col gap-6 md:flex-row md:items-center md:gap-0'
+      }`}
     >
-      <div className="w-[clamp(220px,34vw,500px)] aspect-[7/10] relative">
+      <div className="w-[min(82vw,340px)] md:w-[clamp(220px,34vw,500px)] aspect-[7/10] relative mx-auto md:mx-0">
         <Image
           className="opacity-0 object-cover"
           ref={projectImg}
@@ -98,23 +102,25 @@ const Experiment = ({
         />
       </div>
 
-      <div>
+      <div className="w-full md:w-auto">
         <ScrollAnimatedParagraph
           top="65%"
-          className="max-w-[500px] px-5 text-md font-medium opacity-55 uppercase"
+          className="max-w-[500px] px-0 md:px-5 text-xs sm:text-sm md:text-md font-medium opacity-55 uppercase"
         >
           Next.js Gsap
         </ScrollAnimatedParagraph>
-        <ScrollAnimatedHeading className="-ml-[5%]">{title}</ScrollAnimatedHeading>
+        <ScrollAnimatedHeading className="-ml-[1%] md:-ml-[5%] text-3xl sm:text-5xl md:text-inherit leading-[0.95]">
+          {title}
+        </ScrollAnimatedHeading>
         <div className="overflow-hidden">
-          <ScrollAnimatedParagraph className="max-w-[500px] p-5 text-xl">
+          <ScrollAnimatedParagraph className="max-w-[500px] px-0 md:p-5 py-3 text-base sm:text-lg md:text-xl">
             {desc}
           </ScrollAnimatedParagraph>
 
           <Link href="">
             <ScrollAnimatedHeading
               hover
-              className="text-2xl p-5 pointer-events-auto cursor-pointer"
+              className="text-lg sm:text-xl md:text-2xl px-0 md:p-5 pointer-events-auto cursor-pointer"
             >
               View Live
             </ScrollAnimatedHeading>
