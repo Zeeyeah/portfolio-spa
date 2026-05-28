@@ -58,7 +58,11 @@ const HeroSection = () => {
                 <Link href="/"><AnimatedHeading delay={2.2} as="h5">ABOUT</AnimatedHeading></Link>
                 <Link href="/"><AnimatedHeading delay={2.2} as="h5">Awards</AnimatedHeading></Link>
               </div>
-              <button className="pointer-events-auto"><AnimatedHeading delay={2.3} className="text-sm sm:text-base md:text-lg" as="h5">Get in touch</AnimatedHeading></button>
+              <Link href="mailto:zu0827992@gmail.com" className="pointer-events-auto">
+                <AnimatedHeading delay={2.3} className="text-sm sm:text-base md:text-lg" as="h5">
+                  Get in touch
+                </AnimatedHeading>
+              </Link>
             </nav>
             <div className="absolute top-[44%] md:top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex justify-center items-center">
             <svg ref={logoRef} className="opacity-0 w-[120px] h-[120px] sm:w-[160px] sm:h-[160px] md:w-[210px] md:h-[210px]" width="210" height="210" viewBox="0 0 210 210" fill="none" xmlns="http://www.w3.org/2000/svg">

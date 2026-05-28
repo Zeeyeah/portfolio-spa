@@ -147,7 +147,7 @@ export default function AboutFooter() {
                 </p>
 
                 <Link
-                  href='mailto:hello@ziyauddin.dev'
+                  href='mailto:zu0827992@gmail.com'
                   className='group inline-flex items-center gap-4'
                 >
                   <span className='text-[clamp(2rem,3vw,3.5rem)] tracking-[-0.05em]'>
