@@ -19,23 +19,18 @@ gsap.registerPlugin(ScrollTrigger)
 const socials = [
   {
     name: 'Instagram',
-    icon: GitBranchIcon,
-    href: '/',
+    icon: ArrowUpRight,
+    href: 'https://www.instagram.com/zeeyeahaha/',
   },
   {
     name: 'LinkedIn',
-    icon: RoadIcon,
-    href: '/',
+    icon: ArrowUpRight,
+    href: 'https://www.linkedin.com/in/ziya-uddin-70622a24b/',
   },
   {
     name: 'GitHub',
-    icon: Beer,
-    href: '/',
-  },
-  {
-    name: 'Upwork',
     icon: ArrowUpRight,
-    href: '/',
+    href: 'https://github.com/Zeeyeah',
   },
 ]
 
