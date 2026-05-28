@@ -12,9 +12,11 @@ type ProjectProps = {
     title: String,
     image: String,
     desc: String,
+    tech: string,
+    href: string
 };
 
-const Project = ({title, image, desc}: ProjectProps) => {
+const Project = ({title, image, desc, tech, href}: ProjectProps) => {
   const projectImg = useRef<any>(null)
   const containerRef = useRef<any>(null)
 
@@ -56,22 +58,22 @@ const Project = ({title, image, desc}: ProjectProps) => {
   })
   return (
     <div ref={containerRef} className='flex h-screen flex-col justify-center gap-6 overflow-x-hidden px-4 sm:px-6 md:flex-row md:items-center md:gap-0'>
-        <div className="w-[min(82vw,340px)] md:w-[clamp(220px,34vw,500px)] aspect-[7/10] relative mx-auto md:mx-0">
+        <div className="w-[min(82vw,240px)] md:w-[clamp(220px,34vw,500px)] aspect-[7/10] relative mx-auto md:mx-0">
             <Image className='opacity-0 object-cover' ref={projectImg} alt='' src={`/images/projects/${image}`} fill />
         </div>
         
         <div className='w-full md:w-auto'>
-        <ScrollAnimatedParagraph top={'65%'} className='max-w-[500px] px-0 md:px-5 text-xs sm:text-sm md:text-md font-medium opacity-55 uppercase'>
-                Next.js Gsap   
+        <ScrollAnimatedParagraph top={'75%'} className='max-w-[500px] px-0 md:px-5 text-xs sm:text-sm md:text-md font-medium opacity-55 uppercase tracking-[0.25em]'>
+               {tech}
             </ScrollAnimatedParagraph>
-            <ScrollAnimatedHeading className='-ml-[1%] md:-ml-[5%] text-3xl sm:text-5xl md:text-inherit leading-[0.95]'>{`${title}`}</ScrollAnimatedHeading>
+            <ScrollAnimatedHeading top={'75%'} className='-ml-[1%] md:-ml-[5%] text-3xl sm:text-5xl md:text-inherit leading-[0.95]'>{`${title}`}</ScrollAnimatedHeading>
             <div className='overflow-hidden'>
-            <ScrollAnimatedParagraph className='max-w-[500px] px-0 md:p-5 py-3 text-base sm:text-lg md:text-xl'>
+            <ScrollAnimatedParagraph top={'75%'} className='max-w-[500px] px-0 md:p-5 py-3 text-base sm:text-lg md:text-xl'>
             {`${desc}`}
             </ScrollAnimatedParagraph>
 
-            <Link href={''}>
-            <ScrollAnimatedHeading hover={true} className='text-lg sm:text-xl md:text-2xl px-0 md:p-5 pointer-events-auto cursor-pointer'>
+            <Link href={href} target='_blank'>
+            <ScrollAnimatedHeading top={'75%'} hover={true} className='text-lg sm:text-xl md:text-2xl px-0 md:p-5 pointer-events-auto cursor-pointer'>
                 View Live
                 
             </ScrollAnimatedHeading>

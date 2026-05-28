@@ -48,7 +48,7 @@ const HeroSection = () => {
             className="absolute left-0 w-full h-[120%] -top-[10%] will-change-transform"
             aria-hidden
           >
-            <HeroCanvas className="w-full h-full" />
+            {/* <HeroCanvas className="w-full h-full" /> */}
           </div>
           <div className="overlay-text relative z-10 h-full w-full flex flex-col justify-between pointer-events-none">
             <nav className="relative flex items-center justify-between bg-gradient-to-b from-black to-black/0 w-full px-3 py-4 md:p-4">

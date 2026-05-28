@@ -13,23 +13,45 @@ gsap.registerPlugin(ScrollTrigger)
 const projectData = [
     {
         title: '01 / Emotion Kit',
-        desc: 'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Doloremque a aspernatur voluptates.',
+        desc: 'A reusable Next.js template crafted for modern real estate brochures with a smooth and immersive browsing experience.',
+        tech: 'Next.js GSAP ',
+        href: 'https://beyondemotionskit.com/',
         image: 'emotion-kit.png'
     },
     {
         title: '02 / Air Car',
-        desc: 'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Doloremque a aspernatur voluptates.',
-        image: 'aircar.jpg'
+        desc: 'A cinematic 3D product showcase featuring customizable textures, interactive actions, and custom GLSL shader effects.',
+        tech: 'Three.js GLSL JavaScript',
+        href: 'https://aircar3d.vercel.app/',
+        image: 'aircar.png'
     },
     {
         title: '03 / Le chateau',
-        desc: 'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Doloremque a aspernatur voluptates.',
+        desc: 'A refined real estate landing page built with Next.js, featuring elegant layouts and smooth scroll-driven animations.',
+        tech: 'Next.js GSAP ',
+        href: 'https://evermorebybeyond.com/le-chateau/',
         image: 'le-chateau.webp'
     },
     {
         title: '04 / Daryaft',
-        desc: 'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Doloremque a aspernatur voluptates.',
+        desc: 'An award-winning experience using Google Maps 3D Photorealistic API to create a scenic Mount Fuji hiking guide.',
+        tech: 'Google Maps 3D API  Next.js GSAP ',
+        href: 'https://google-3d-maps-hackathon.vercel.app/',
         image: 'daryaft.jpeg'
+    },
+    {
+        title: '05 / Hado',
+        desc: 'A modern real estate showcase designed with Next.js, enhanced by fluid transitions and immersive scrolling interactions.',
+        tech: 'Next.js GSAP ',
+        href: 'https://siorabybeyond.com/hado/',
+        image: 'hado.png'
+    },
+    {
+        title: '06 / Senk Design',
+        desc: 'A fashion-focused 3D website built with SvelteKit and vanilla Three.js, featuring animated dresses and immersive visuals.',
+        tech: 'Sveltekit Three.js GSAP ',
+        href: 'https://www.senkdesign.com/',
+        image: 'senk-design.webp'
     },
 ]
 
@@ -88,7 +110,7 @@ const ProjectsSection = () => {
     >
         <div className='h-screen'></div>
        {projectData.map((project, index) => {
-        return <Project key={index} title={project.title} desc={project.desc} image={project.image} />
+        return <Project key={index} title={project.title} desc={project.desc} image={project.image} href={project.href} tech={project.tech} />
        })}
       <div
         ref={splitContainer}

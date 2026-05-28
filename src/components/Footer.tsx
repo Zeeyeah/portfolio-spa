@@ -119,7 +119,7 @@ export default function AboutFooter() {
               experiences.
             </p>
 
-  <div className='absolute inset-0  brightness-[40%]'>
+  <div className='absolute inset-0  brightness-[30%]'>
     <AboutR3FCanvas />
   </div>
             

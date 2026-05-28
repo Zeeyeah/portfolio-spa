@@ -15,7 +15,8 @@ type ProjectProps = {
   title: string
   image: string
   desc: string
-  useHorizontalScroll?: boolean
+  useHorizontalScroll?: boolean,
+  href: string
 }
 
 const Experiment = ({
@@ -23,6 +24,7 @@ const Experiment = ({
   image,
   desc,
   useHorizontalScroll = false,
+  href
 }: ProjectProps) => {
   const projectImg = useRef<HTMLImageElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
@@ -92,33 +94,33 @@ const Experiment = ({
           : 'w-full flex-col gap-6 md:flex-row md:items-center md:gap-0'
       }`}
     >
-      <div className="w-[min(82vw,340px)] md:w-[clamp(220px,34vw,500px)] aspect-[7/10] relative mx-auto md:mx-0">
+      <div className="w-[min(82vw,240px)] md:w-[clamp(220px,34vw,500px)] aspect-[7/10] relative mx-auto md:mx-0">
         <Image
           className="opacity-0 object-cover"
           ref={projectImg}
           alt=""
-          src={`/images/projects/${image}`}
+          src={`/images/experiments/${image}`}
           fill
         />
       </div>
 
       <div className="w-full md:w-auto">
-        <ScrollAnimatedParagraph
-          top="65%"
-          className="max-w-[500px] px-0 md:px-5 text-xs sm:text-sm md:text-md font-medium opacity-55 uppercase"
+        {/* <ScrollAnimatedParagraph
+          top="75%"
+          className="max-w-[500px] px-0 md:px-5 text-xs sm:text-sm md:text-md font-medium opacity-55  uppercase tracking-[0.25em] "
         >
           Next.js Gsap
-        </ScrollAnimatedParagraph>
-        <ScrollAnimatedHeading className="-ml-[1%] md:-ml-[5%] text-3xl sm:text-5xl md:text-inherit leading-[0.95]">
+        </ScrollAnimatedParagraph> */}
+        <ScrollAnimatedHeading   top={'75%'} className="-ml-[1%] md:-ml-[5%] text-2xl sm:text-5xl md:text-inherit leading-[0.95]">
           {title}
         </ScrollAnimatedHeading>
         <div className="overflow-hidden">
-          <ScrollAnimatedParagraph className="max-w-[500px] px-0 md:p-5 py-3 text-base sm:text-lg md:text-xl">
+          <ScrollAnimatedParagraph  top={'75%'} className="max-w-[500px] px-0 md:p-5 py-3 text-base sm:text-lg md:text-xl mb-4 opacity-75">
             {desc}
           </ScrollAnimatedParagraph>
 
-          <Link href="">
-            <ScrollAnimatedHeading
+          <Link href={href} target='_blank'>
+            <ScrollAnimatedHeading top={'75%'}
               hover
               className="text-lg sm:text-xl md:text-2xl px-0 md:p-5 pointer-events-auto cursor-pointer"
             >

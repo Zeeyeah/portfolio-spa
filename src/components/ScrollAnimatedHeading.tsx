@@ -16,7 +16,8 @@ type ScrollAnimatedHeadingProps = {
   delay?: number;
   as?: HeadingTag;
   parentRef?: RefObject<HTMLElement | null>;
-  hover?: Boolean
+  hover?: Boolean,
+  top?: String
 };
 
 export function ScrollAnimatedHeading({
@@ -25,7 +26,8 @@ export function ScrollAnimatedHeading({
   delay = 0,
   as: Tag = "h2",
   parentRef,
-  hover = false
+  hover = false,
+  top = '55%'
 }: ScrollAnimatedHeadingProps) {
   const containerRef = useRef<HTMLElement>(null);
 
@@ -72,7 +74,7 @@ export function ScrollAnimatedHeading({
 
       const st = ScrollTrigger.create({
         trigger,
-        start: "top 55%",
+        start: `top ${top}`,
         onEnter: () => entranceTl.play(),
         onLeaveBack: () => entranceTl.reverse(),
         // onEnterBack: () => entranceTl.restart(),

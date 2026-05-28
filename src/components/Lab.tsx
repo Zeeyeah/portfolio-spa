@@ -12,24 +12,28 @@ import { HorizontalScrollTweenContext } from './horizontalScrollContext'
 gsap.registerPlugin(ScrollTrigger)
 const projectData = [
     {
-        title: '01 / Emotion Kit',
-        desc: 'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Doloremque a aspernatur voluptates.',
-        image: 'emotion-kit.png'
+        title: '01 / Cloth Sim',
+        desc: 'A baked cloth simulation imported into Three.js, designed to animate smoothly as users scroll through the experience.',
+        image: 'cloth-sim.png',
+        href: 'https://cloth-animation-test.vercel.app/'
     },
     {
-        title: '02 / Air Car',
-        desc: 'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Doloremque a aspernatur voluptates.',
-        image: 'aircar.jpg'
+        title: '02 / ASCII',
+        desc: 'A custom post-processing effect that transforms 3D models into ASCII art with fully customizable visual controls.',
+        image: 'ascii.jpeg',
+        href: '#'
     },
     {
-        title: '03 / Le chateau',
-        desc: 'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Doloremque a aspernatur voluptates.',
-        image: 'le-chateau.webp'
+        title: '03 / OpenStreetMap Data',
+        desc: 'A Three.js experiment that converts OpenStreetMap data directly into detailed and interactive 3D mesh environments.',
+        image: 'map-data.png',
+        href: 'https://device-orientation-demo-beta.vercel.app/'
     },
     {
-        title: '04 / Daryaft',
-        desc: 'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Doloremque a aspernatur voluptates.',
-        image: 'daryaft.jpeg'
+        title: '04 / SVG Animations',
+        desc: 'A complex collection of pure CSS SVG animations, with layered artwork fully illustrated and animated from scratch.',
+        image: 'svg-animations-css.png',
+        href: 'https://zeeyeah.github.io/SVGAnimations/'
     },
 ]
 
@@ -139,6 +143,7 @@ const LabSection = () => {
                   title={project.title}
                   desc={project.desc}
                   image={project.image}
+                  href={project.href}
                   useHorizontalScroll
                 />
               ))}
