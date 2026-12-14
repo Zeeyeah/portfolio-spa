@@ -57,6 +57,7 @@ const HeroSection = () => {
                 <Link href="/"><AnimatedHeading delay={2.2} as="h5">WORK</AnimatedHeading></Link>
                 <Link href="/"><AnimatedHeading delay={2.2} as="h5">ABOUT</AnimatedHeading></Link>
                 <Link href="/"><AnimatedHeading delay={2.2} as="h5">Awards</AnimatedHeading></Link>
+                <Link href="/quote"><AnimatedHeading delay={2.2} as="h5">Pricing</AnimatedHeading></Link>
               </div>
               <Link href="mailto:zu0827992@gmail.com" className="pointer-events-auto">
                 <AnimatedHeading delay={2.3} className="text-sm sm:text-base md:text-lg" as="h5">
