@@ -4,6 +4,7 @@ import { useRef } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { hasHref } from '@/data/site'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -88,6 +89,7 @@ export default function AwardsSection() {
   return (
     <section
       ref={container}
+      id="awards"
       className="relative min-h-screen bg-black text-white overflow-hidden"
     >
       <div className="mx-auto flex min-h-screen w-full max-w-[1800px] flex-col justify-center px-6 py-24 md:px-10">
@@ -110,7 +112,7 @@ export default function AwardsSection() {
           {awards.map((award, index) => (
             <div
               key={index}
-              className="award-item flex min-h-[420px] flex-col justify-between border-b border-white/10 py-10 md:border-b-0 md:border-r md:px-8 md:py-12 last:border-r-0"
+              className="award-item flex min-h-0 flex-col md:min-h-[420px] justify-between border-b border-white/10 py-10 md:border-b-0 md:border-r md:px-8 md:py-12 last:border-r-0"
             >
               <div>
                 <p className="reveal mb-6 text-xs uppercase tracking-[0.25em] text-white/35">
@@ -149,14 +151,18 @@ export default function AwardsSection() {
                 )}
               </div>
 
+              {hasHref(award.href) && (
               <a
                 href={award.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="reveal group mt-14 inline-flex w-fit items-center gap-3 text-sm uppercase tracking-[0.2em] text-white/70 transition-colors duration-300 hover:text-white"
               >
                 {award.cta}
 
                 <span className="block h-px w-10 bg-white/40 transition-all duration-300 group-hover:w-16 group-hover:bg-white" />
               </a>
+              )}
             </div>
           ))}
         </div>

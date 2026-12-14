@@ -2,7 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Doto:wght@100..900&display=swap');
 :root {
   color-scheme: dark;
   --fs-h1:

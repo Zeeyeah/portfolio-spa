@@ -106,6 +106,7 @@ const ProjectsSection = () => {
   return (
     <section
       ref={projectsRef}
+      id="work"
       className="relative min-h-[200vh] bg-white text-black pointer-events-none"
     >
         <div className='h-screen'></div>

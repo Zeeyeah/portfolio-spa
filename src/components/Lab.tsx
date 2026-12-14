@@ -128,6 +128,7 @@ const LabSection = () => {
   return (
     <section
       ref={projectsRef}
+      id="lab"
       className="relative min-h-[200vh] bg-black text-white pointer-events-none overflow-hidden w-full"
     >
         <div className="h-screen" />

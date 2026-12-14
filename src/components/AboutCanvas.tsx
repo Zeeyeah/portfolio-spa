@@ -4,6 +4,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useTexture } from '@react-three/drei'
 import React, { useRef } from 'react'
 import * as THREE from 'three'
+import { useInView } from '@/hooks/useInView'
 
 const vertexShader = `
 varying vec2 vUv;
@@ -124,15 +125,22 @@ const height = width / aspect
 }
 
 export default function AboutR3FCanvas() {
+  const wrapperRef = useRef<HTMLDivElement>(null)
+  // Only render while the footer is on screen.
+  const inView = useInView(wrapperRef)
+
   return (
-    <Canvas
-      dpr={[1, 2]}
-      camera={{
-        position: [0, 0, 1.5],
-        fov: 45,
-      }}
-    >
-      <HalftonePlane />
-    </Canvas>
+    <div ref={wrapperRef} className='h-full w-full'>
+      <Canvas
+        dpr={[1, 2]}
+        camera={{
+          position: [0, 0, 1.5],
+          fov: 45,
+        }}
+        frameloop={inView ? 'always' : 'never'}
+      >
+        <HalftonePlane />
+      </Canvas>
+    </div>
   )
 }

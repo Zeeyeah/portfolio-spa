@@ -7,32 +7,10 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import AboutR3FCanvas from './AboutCanvas'
 
-import {
-  GitBranchIcon,
-  RoadIcon,
-  Beer,
-  ArrowUpRight,
-} from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
+import { mailto, socials } from '@/data/site'
 
 gsap.registerPlugin(ScrollTrigger)
-
-const socials = [
-  {
-    name: 'Instagram',
-    icon: ArrowUpRight,
-    href: 'https://www.instagram.com/zeeyeahaha/',
-  },
-  {
-    name: 'LinkedIn',
-    icon: ArrowUpRight,
-    href: 'https://www.linkedin.com/in/ziya-uddin-70622a24b/',
-  },
-  {
-    name: 'GitHub',
-    icon: ArrowUpRight,
-    href: 'https://github.com/Zeeyeah',
-  },
-]
 
 const skills = [
   'JavaScript',
@@ -82,6 +60,7 @@ export default function AboutFooter() {
   return (
     <footer
       ref={container}
+      id='about'
       className='relative min-h-screen overflow-hidden bg-black text-white'
     >
       {/* top line */}
@@ -114,9 +93,11 @@ export default function AboutFooter() {
               experiences.
             </p>
 
-  <div className='absolute inset-0  brightness-[30%]'>
-    <AboutR3FCanvas />
-  </div>
+            {/* Phones: portrait gets its own square below the bio.
+                Desktop: it sits behind the whole footer, dimmed. */}
+            <div className='relative -mx-6 mt-10 aspect-square brightness-[55%] md:absolute md:inset-0 md:mx-0 md:mt-0 md:aspect-auto md:brightness-[30%]'>
+              <AboutR3FCanvas />
+            </div>
             
           </div>
 
@@ -147,7 +128,7 @@ export default function AboutFooter() {
                 </p>
 
                 <Link
-                  href='mailto:zu0827992@gmail.com'
+                  href={mailto()}
                   className='group inline-flex items-center gap-4'
                 >
                   <span className='text-[clamp(2rem,3vw,3.5rem)] tracking-[-0.05em]'>
@@ -171,12 +152,14 @@ export default function AboutFooter() {
             {/* socials */}
             <div className='footer-reveal flex flex-wrap items-center gap-5'>
               {socials.map((social) => {
-                const Icon = social.icon
+                const Icon = ArrowUpRight
 
                 return (
                   <Link
                     key={social.name}
                     href={social.href}
+                    target='_blank'
+                    rel='noopener noreferrer'
                     className='group flex items-center gap-3 text-sm uppercase tracking-[0.18em] text-white/45 transition-colors duration-300 hover:text-white'
                   >
                     <Icon

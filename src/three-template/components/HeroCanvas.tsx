@@ -1,37 +1,36 @@
 'use client'
 
 import * as THREE from 'three'
-import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { OrthographicCamera } from '@react-three/drei'
-import { useEffect, useRef, useMemo } from 'react'
+import { Canvas } from '@react-three/fiber'
+import { useRef } from 'react'
 import { HalftoneCard } from './HalftoneCard'
-import { EffectComposer, Bloom, SMAA, Vignette, ToneMapping, N8AO } from "@react-three/postprocessing";
-import ASCIIPass from './ASCIIPass'
-import { Perf } from 'r3f-perf'
+import { useInView } from '@/hooks/useInView'
 
-
-
+// Debug/post-processing imports (r3f-perf, @react-three/postprocessing, ASCIIPass) were
+// removed: they were unused but still pulled into the bundle. Re-import them when needed.
 
 type HeroCanvasProps = {
   className?: string;
 };
 
+const CARD_LEFT = { colorA: new THREE.Color('#ffffff'), colorBg: new THREE.Color('#000000') }
+
 export default function HeroCanvas({ className }: HeroCanvasProps) {
-  const CARD_LEFT  = { colorA: new THREE.Color('#ffffff'), colorBg: new THREE.Color('#000000') }
+  const wrapperRef = useRef<HTMLDivElement>(null)
+  // Stop rendering the full-screen shader once the hero has scrolled away.
+  const inView = useInView(wrapperRef)
 
   return (
-    <Canvas
-          className={className}
-          style={{ width: "100%", height: "100%" }}
-          camera={{ position: [0, 0, 4], fov: 40 }}
-          gl={{ antialias: true, alpha: false }}
-  dpr={[1, 2]} 
-        >
-          <HalftoneCard {...CARD_LEFT} />
-           {/* <Perf position="top-left" /> */}
-           {/* <EffectComposer multisampling={0}>
-            <Bloom intensity={0.6} luminanceThreshold={0.2} mipmapBlur />
-           </EffectComposer> */}
-    </Canvas>
+    <div ref={wrapperRef} className={className}>
+      <Canvas
+        style={{ width: '100%', height: '100%' }}
+        camera={{ position: [0, 0, 4], fov: 40 }}
+        gl={{ antialias: true, alpha: false }}
+        dpr={[1, 1.5]}
+        frameloop={inView ? 'always' : 'never'}
+      >
+        <HalftoneCard {...CARD_LEFT} />
+      </Canvas>
+    </div>
   )
 }

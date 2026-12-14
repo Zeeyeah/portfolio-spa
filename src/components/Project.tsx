@@ -35,10 +35,14 @@ const Project = ({title, image, desc, tech, href}: ProjectProps) => {
         },
       })
 
+    // On phones the image sits at the top of the screen-tall block, so reveal it
+    // as soon as it scrolls in rather than when the block reaches the top.
+    const isPhone = window.matchMedia('(max-width: 767px)').matches
+
     const tl = gsap.timeline({
         scrollTrigger: {
           trigger: containerRef.current,
-          start: 'top 10%',
+          start: isPhone ? 'top 75%' : 'top 10%',
         //   end: '+=20%',
         //   scrub: true,
           toggleActions: 'play none restart reverse',
@@ -59,7 +63,7 @@ const Project = ({title, image, desc, tech, href}: ProjectProps) => {
   return (
     <div ref={containerRef} className='flex h-screen flex-col justify-center gap-6 overflow-x-hidden px-4 sm:px-6 md:flex-row md:items-center md:gap-0'>
         <div className="w-[min(82vw,240px)] md:w-[clamp(220px,34vw,500px)] aspect-[7/10] relative mx-auto md:mx-0">
-            <Image className='opacity-0 object-cover' ref={projectImg} alt='' src={`/images/projects/${image}`} fill />
+            <Image className='opacity-0 object-cover' ref={projectImg} alt={`${title}`.replace(/^\d+\s*\/\s*/, '')} src={`/images/projects/${image}`} sizes='(max-width: 768px) 82vw, 34vw' fill />
         </div>
         
         <div className='w-full md:w-auto'>
@@ -72,7 +76,7 @@ const Project = ({title, image, desc, tech, href}: ProjectProps) => {
             {`${desc}`}
             </ScrollAnimatedParagraph>
 
-            <Link href={href} target='_blank'>
+            <Link href={href} target='_blank' rel='noopener noreferrer'>
             <ScrollAnimatedHeading top={'75%'} hover={true} className='text-lg sm:text-xl md:text-2xl px-0 md:p-5 pointer-events-auto cursor-pointer'>
                 View Live
                 

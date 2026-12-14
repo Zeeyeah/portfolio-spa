@@ -8,133 +8,17 @@ import { useGSAP } from '@gsap/react'
 import { ArrowUpRight, CornerDownRight } from 'lucide-react'
 
 import { AnimatedHeading } from '@/components/AnimatedHeading'
+import { Marquee } from '@/components/ui/Marquee'
+import { PillLink } from '@/components/ui/PillLink'
+import { EMAIL, mailto, socials } from '@/data/site'
+import { formatINR, shortPrice, tiers, type PricePart, type Tier } from '@/data/pricing'
 import { AnimatedParagraph } from '@/components/AnimatedParagraph'
 import { ScrollAnimatedHeading } from '@/components/ScrollAnimatedHeading'
 import DotField from './DotField'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const EMAIL = 'zu0827992@gmail.com'
-
-type PricePart = number | string
-
-type Tier = {
-  index: string
-  name: string
-  shortName: string
-  kicker: string
-  price: PricePart[]
-  features: string[]
-  recommended?: boolean
-  variant: 'dark' | 'light' | 'experimental'
-}
-
-const tiers: Tier[] = [
-  {
-    index: '01',
-    name: 'Starter',
-    shortName: 'Starter',
-    kicker: 'Clean & considered',
-    price: [25000],
-    variant: 'dark',
-    features: [
-      'Custom visual design',
-      'Responsive mobile and desktop',
-      'About, projects, experience, contact',
-      'Subtle animations',
-    ],
-  },
-  {
-    index: '02',
-    name: 'Creative',
-    shortName: 'Creative',
-    kicker: 'Motion-led',
-    price: [40000, 50000],
-    recommended: true,
-    variant: 'light',
-    features: [
-      'Everything in Starter',
-      'Custom interactions and transitions',
-      'GSAP animations',
-      'Creative project presentations',
-      'Smooth scrolling and micro-interactions',
-      'SEO and performance optimisation',
-      'Custom Art / Illustrations (no AI)',
-    ],
-  },
-  {
-    index: '03',
-    name: 'Premium / Experimental',
-    shortName: 'Premium',
-    kicker: 'Art-directed & WebGL',
-    price: [70000, '1L+'],
-    variant: 'experimental',
-    features: [
-      'Unique art direction',
-      'Advanced GSAP animations',
-      'Three.js / WebGL elements',
-      'Custom shaders or 3D scenes',
-      'More elaborate interactions',
-    ],
-  },
-]
-
 const marqueeWords = ['Starter', 'Creative', 'Experimental', 'Motion', 'WebGL', 'Art Direction']
-
-const socials = [
-  { name: 'Instagram', href: 'https://www.instagram.com/zeeyeahaha/' },
-  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/ziya-uddin-70622a24b/' },
-  { name: 'GitHub', href: 'https://github.com/Zeeyeah' },
-]
-
-const formatINR = (n: number) => n.toLocaleString('en-IN')
-
-const mailto = (subject: string) => `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`
-
-function LogoMark({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 210 210" fill="none" aria-hidden>
-      <path
-        d="M105.346 43.346C95.3456 44.1461 73.3454 13.8462 57.8454 6.84597C43.3456 13.8458 47.8454 9.34617 34.3454 23.3462C23.5454 34.5462 46.8454 59.3462 59.8454 70.3462C77.3454 55.8462 80.8454 51.3462 88.3454 55.3461C94.3454 58.5461 88.1788 67.6795 84.3454 71.8462L149.846 6.846C143.846 6.34595 117.846 42.346 105.346 43.346Z"
-        fill="currentColor"
-      />
-      <path
-        d="M106.191 163.988C116.455 163.349 138.493 193.998 154.263 201.246C169.245 194.48 164.556 198.907 178.632 185.125C189.892 174.1 166.428 148.929 153.289 137.722C135.104 151.939 131.44 156.382 123.82 152.263C117.724 148.967 123.346 139.451 127.346 135.346L59.9566 199.77C66.0985 200.366 93.3603 164.788 106.191 163.988Z"
-        fill="currentColor"
-      />
-      <circle cx="39.3457" cy="39.3459" r="38" fill="currentColor" />
-      <circle cx="171.346" cy="170.346" r="38" fill="currentColor" />
-      <rect
-        x="171.698"
-        y="-15.6541"
-        width="75.5849"
-        height="264.957"
-        rx="37.7925"
-        transform="rotate(45 171.698 -15.6541)"
-        fill="currentColor"
-      />
-    </svg>
-  )
-}
-
-function SeeWorkButton({ className = '' }: { className?: string }) {
-  return (
-    <Link
-      href="/"
-      className={`group relative inline-flex w-fit items-center gap-3 overflow-hidden rounded-full border border-white/25 px-5 py-3 text-xs uppercase tracking-[0.2em] text-white transition-colors duration-500 hover:border-white hover:text-black md:px-6 md:py-3.5 ${className}`}
-    >
-      <span
-        className="absolute inset-0 translate-y-full rounded-full bg-white transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0"
-        aria-hidden
-      />
-      <span className="relative">See my work</span>
-      <ArrowUpRight
-        size={16}
-        className="relative transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-45"
-      />
-    </Link>
-  )
-}
 
 function Price({ parts }: { parts: PricePart[] }) {
   return (
@@ -278,8 +162,6 @@ export default function QuotePage() {
   const splitTop = useRef<HTMLDivElement>(null)
   const splitBottom = useRef<HTMLDivElement>(null)
 
-  const marqueeRef = useRef<HTMLElement>(null)
-  const marqueeTrack = useRef<HTMLDivElement>(null)
 
   const closingRef = useRef<HTMLElement>(null)
 
@@ -385,38 +267,6 @@ export default function QuotePage() {
     { scope: tiersRef },
   )
 
-  // Marquee that speeds up with scroll velocity
-  useGSAP(
-    () => {
-      if (!marqueeRef.current || !marqueeTrack.current) return
-
-      const loop = gsap.to(marqueeTrack.current, {
-        xPercent: -50,
-        ease: 'none',
-        duration: 40,
-        repeat: -1,
-      })
-
-      ScrollTrigger.create({
-        trigger: marqueeRef.current,
-        start: 'top bottom',
-        end: 'bottom top',
-        onUpdate: (self) => {
-          const boost = gsap.utils.clamp(1, 7, 1 + Math.abs(self.getVelocity()) / 220)
-          gsap.to(loop, {
-            timeScale: boost,
-            duration: 0.2,
-            overwrite: true,
-            onComplete: () => {
-              gsap.to(loop, { timeScale: 1, duration: 1.4, ease: 'power2.out' })
-            },
-          })
-        },
-      })
-    },
-    { scope: marqueeRef },
-  )
-
   // Closing section
   useGSAP(
     () => {
@@ -441,7 +291,7 @@ export default function QuotePage() {
       {/* min-w-0: keep the marquee's wide track from stretching the page grid */}
       <main className="content min-w-0">
         {/* ─── Hero ─────────────────────────────────────────── */}
-        <section ref={heroRef} className="relative h-screen w-full overflow-hidden bg-black text-white">
+        <section ref={heroRef} className="relative h-svh min-h-[560px] w-full overflow-hidden bg-black text-white">
           <div
             ref={heroFieldRef}
             className="absolute -top-[10%] left-0 h-[120%] w-full opacity-0 will-change-transform"
@@ -497,7 +347,9 @@ export default function QuotePage() {
                 >
                   Three ways to build it, from clean to experimental.
                 </AnimatedParagraph>
-                <SeeWorkButton className="hero-cta opacity-0" />
+                <PillLink href="/" className="hero-cta opacity-0">
+                  See my work
+                </PillLink>
               </div>
 
               <div className="hidden flex-col items-center gap-3 md:flex" aria-hidden>
@@ -514,10 +366,7 @@ export default function QuotePage() {
                       {tier.index} / {tier.shortName}
                     </dt>
                     <dd className="text-base normal-case tracking-[-0.02em] text-white md:text-xl">
-                      ₹
-                      {tier.price
-                        .map((p) => (typeof p === 'number' ? `${p / 1000}k` : p))
-                        .join('–')}
+                      {shortPrice(tier.price)}
                     </dd>
                   </div>
                 ))}
@@ -575,36 +424,7 @@ export default function QuotePage() {
         </section>
 
         {/* ─── Marquee ──────────────────────────────────────── */}
-        <section
-          ref={marqueeRef}
-          className="relative overflow-hidden border-y border-white/10 bg-black py-10 text-white md:py-16"
-          aria-hidden
-        >
-          <div ref={marqueeTrack} className="flex w-max will-change-transform">
-            {[0, 1].map((copy) => (
-              <div key={copy} className="flex shrink-0 items-center">
-                {marqueeWords.map((word, i) => (
-                  <span
-                    key={word}
-                    className="flex items-center whitespace-nowrap text-[clamp(3rem,9vw,10rem)] font-medium leading-none tracking-[-0.06em]"
-                  >
-                    <span
-                      className="px-[0.3em]"
-                      style={
-                        i % 2 === 1
-                          ? { color: 'transparent', WebkitTextStroke: '1px rgba(255,255,255,0.55)' }
-                          : undefined
-                      }
-                    >
-                      {word}
-                    </span>
-                    <LogoMark className="h-[0.32em] w-[0.32em] text-white/70" />
-                  </span>
-                ))}
-              </div>
-            ))}
-          </div>
-        </section>
+        <Marquee words={marqueeWords} />
 
         {/* ─── Closing ──────────────────────────────────────── */}
         <section ref={closingRef} className="relative overflow-hidden bg-black text-white">
@@ -628,7 +448,7 @@ export default function QuotePage() {
                   </h2>
                 </a>
                 <div className="closing-reveal mt-12">
-                  <SeeWorkButton />
+                  <PillLink href="/">See my work</PillLink>
                 </div>
               </div>
 
@@ -664,6 +484,7 @@ export default function QuotePage() {
                       key={social.name}
                       href={social.href}
                       target="_blank"
+                      rel="noopener noreferrer"
                       className="group flex items-center gap-3 text-sm uppercase tracking-[0.18em] text-white/45 transition-colors duration-300 hover:text-white"
                     >
                       <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:-translate-y-[2px]" />

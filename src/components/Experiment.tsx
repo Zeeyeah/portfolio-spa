@@ -8,6 +8,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Link from 'next/link'
 import { HorizontalScrollTweenContext } from './horizontalScrollContext'
+import { hasHref } from '@/data/site'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -98,8 +99,9 @@ const Experiment = ({
         <Image
           className="opacity-0 object-cover"
           ref={projectImg}
-          alt=""
+          alt={title.replace(/^\d+\s*\/\s*/, '')}
           src={`/images/experiments/${image}`}
+          sizes="(max-width: 768px) 82vw, 34vw"
           fill
         />
       </div>
@@ -119,7 +121,8 @@ const Experiment = ({
             {desc}
           </ScrollAnimatedParagraph>
 
-          <Link href={href} target='_blank'>
+          {hasHref(href) && (
+          <Link href={href} target='_blank' rel='noopener noreferrer'>
             <ScrollAnimatedHeading top={'75%'}
               hover
               className="text-lg sm:text-xl md:text-2xl px-0 md:p-5 pointer-events-auto cursor-pointer"
@@ -127,6 +130,7 @@ const Experiment = ({
               View Live
             </ScrollAnimatedHeading>
           </Link>
+          )}
         </div>
       </div>
     </div>

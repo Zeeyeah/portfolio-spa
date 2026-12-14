@@ -7,6 +7,9 @@ import { AnimatedParagraph } from '@/components/AnimatedParagraph'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { MobileMenu } from './MobileMenu'
+import { useScrollToSection } from './LenisProvider'
+import { homeSections, mailto } from '@/data/site'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -15,6 +18,7 @@ const HeroSection = () => {
     const heroRef = useRef<HTMLDivElement>(null);
     const canvasWrapperRef = useRef<HTMLDivElement>(null);
     const logoRef = useRef<SVGSVGElement>(null);
+    const scrollToSection = useScrollToSection();
 
     useGSAP(() => {
       if(!logoRef.current) return;
@@ -22,6 +26,8 @@ const HeroSection = () => {
       gsap.set(logoRef.current, { scale: 2, filter: 'blur(20px)', })
   
       gsap.to(logoRef.current, {scale: 1, duration: 2, filter: 'blur(0px)', opacity: 1, ease: "power3.out", delay: 2})
+
+      gsap.fromTo('.hero-menu-btn', { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.8, delay: 2.3, ease: 'power3.out' })
     })
 
     useGSAP(() => {
@@ -42,7 +48,7 @@ const HeroSection = () => {
     }, { scope: heroRef })
 
   return (
-    <div ref={heroRef} className="relative h-screen w-full bg-black overflow-hidden">
+    <div ref={heroRef} className="relative h-svh min-h-[560px] w-full bg-black overflow-hidden">
           <div
             ref={canvasWrapperRef}
             className="absolute left-0 w-full h-[120%] -top-[10%] will-change-transform"
@@ -54,16 +60,25 @@ const HeroSection = () => {
             <nav className="relative flex items-center justify-between bg-gradient-to-b from-black to-black/0 w-full px-3 py-4 md:p-4">
               <AnimatedHeading delay={2}  className="pointer-events-auto text-base sm:text-lg md:text-xl" as="h3">Ziya Uddin.</AnimatedHeading>
               <div className="hidden md:flex gap-4 uppercase absolute left-1/2 -translate-x-1/2 pointer-events-auto">
-                <Link href="/"><AnimatedHeading delay={2.2} as="h5">WORK</AnimatedHeading></Link>
-                <Link href="/"><AnimatedHeading delay={2.2} as="h5">ABOUT</AnimatedHeading></Link>
-                <Link href="/"><AnimatedHeading delay={2.2} as="h5">Awards</AnimatedHeading></Link>
+                {homeSections.map((section) => (
+                  <a
+                    key={section.id}
+                    href={`#${section.id}`}
+                    onClick={(e) => {
+                      if (scrollToSection(section.id)) e.preventDefault()
+                    }}
+                  >
+                    <AnimatedHeading delay={2.2} as="h5">{section.label}</AnimatedHeading>
+                  </a>
+                ))}
                 <Link href="/quote"><AnimatedHeading delay={2.2} as="h5">Pricing</AnimatedHeading></Link>
               </div>
-              <Link href="mailto:zu0827992@gmail.com" className="pointer-events-auto">
+              <Link href={mailto()} className="pointer-events-auto hidden md:block">
                 <AnimatedHeading delay={2.3} className="text-sm sm:text-base md:text-lg" as="h5">
                   Get in touch
                 </AnimatedHeading>
               </Link>
+              <MobileMenu className="hero-menu-btn opacity-0 md:hidden" />
             </nav>
             <div className="absolute top-[44%] md:top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex justify-center items-center">
             <svg ref={logoRef} className="opacity-0 w-[120px] h-[120px] sm:w-[160px] sm:h-[160px] md:w-[210px] md:h-[210px]" width="210" height="210" viewBox="0 0 210 210" fill="none" xmlns="http://www.w3.org/2000/svg">
